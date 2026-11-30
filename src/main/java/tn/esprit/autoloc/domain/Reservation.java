@@ -36,4 +36,7 @@ public class Reservation {
     @ManyToOne
     @JoinColumn(name = "id_client", nullable = false)
     private Client client;
+
+    @OneToOne(mappedBy = "reservation")
+    private Contrat contrat;
 }
