@@ -7,6 +7,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonProperty;
 
 import jakarta.persistence.OneToMany;
 import java.util.List;
@@ -41,5 +42,6 @@ public class Agence {
     private List<Employe> employes;
 
     @OneToMany(mappedBy = "agence")
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     private List<Vehicule> vehicules;
 }
