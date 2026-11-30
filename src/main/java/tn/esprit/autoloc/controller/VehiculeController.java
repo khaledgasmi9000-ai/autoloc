@@ -1,6 +1,8 @@
 package tn.esprit.autoloc.controller;
 
 import org.springframework.web.bind.annotation.*;
+
+import tn.esprit.autoloc.domain.StatutVehicule;
 import tn.esprit.autoloc.domain.Vehicule;
 import tn.esprit.autoloc.service.VehiculeService;
 
@@ -44,5 +46,12 @@ public class VehiculeController {
     @GetMapping("/rechercher-par-tarif-superieur")
     public List<Vehicule> rechercherVehiculesParTarifSuperieur(@RequestParam Double tarif) {
         return vehiculeService.rechercherVehiculesParTarifSuperieur(tarif);
+    }
+
+    @GetMapping("/rechercher-par-marque-et-statut")
+    public List<Vehicule> rechercherVehiculesParMarqueEtStatut(
+            @RequestParam String marque,
+            @RequestParam StatutVehicule statut) {
+        return vehiculeService.rechercherVehiculesParMarqueEtStatut(marque, statut);
     }
 }

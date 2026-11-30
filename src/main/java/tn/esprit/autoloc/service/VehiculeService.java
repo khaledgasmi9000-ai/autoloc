@@ -2,6 +2,7 @@ package tn.esprit.autoloc.service;
 
 import org.springframework.stereotype.Service;
 import tn.esprit.autoloc.domain.Equipement;
+import tn.esprit.autoloc.domain.StatutVehicule;
 import tn.esprit.autoloc.domain.Vehicule;
 import tn.esprit.autoloc.repository.EquipementRepository;
 import tn.esprit.autoloc.repository.VehiculeRepository;
@@ -59,5 +60,9 @@ public class VehiculeService {
 
     public List<Vehicule> rechercherVehiculesParTarifSuperieur(Double tarif) {
         return vehiculeRepository.findByTarifJournalierGreaterThan(tarif);
+    }
+
+    public List<Vehicule> rechercherVehiculesParMarqueEtStatut(String marque, StatutVehicule statut) {
+        return vehiculeRepository.findByMarqueAndStatut(marque, statut);
     }
 }
