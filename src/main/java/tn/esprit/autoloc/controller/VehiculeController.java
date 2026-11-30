@@ -40,4 +40,9 @@ public class VehiculeController {
     public List<Vehicule> rechercherVehiculesParMarqueContenant(@RequestParam String marque) {
         return vehiculeService.rechercherVehiculesParMarqueContenant(marque);
     }
+
+    @GetMapping("/rechercher-par-tarif-superieur")
+    public List<Vehicule> rechercherVehiculesParTarifSuperieur(@RequestParam Double tarif) {
+        return vehiculeService.rechercherVehiculesParTarifSuperieur(tarif);
+    }
 }
