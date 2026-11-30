@@ -1,0 +1,49 @@
+package tn.esprit.autoloc.service;
+
+import org.springframework.stereotype.Service;
+import tn.esprit.autoloc.domain.Equipement;
+import tn.esprit.autoloc.domain.Vehicule;
+import tn.esprit.autoloc.repository.EquipementRepository;
+import tn.esprit.autoloc.repository.VehiculeRepository;
+
+@Service
+public class VehiculeService {
+
+    private final VehiculeRepository vehiculeRepository;
+    private final EquipementRepository equipementRepository;
+
+    public VehiculeService(
+            VehiculeRepository vehiculeRepository,
+            EquipementRepository equipementRepository) {
+        this.vehiculeRepository = vehiculeRepository;
+        this.equipementRepository = equipementRepository;
+    }
+
+    public Vehicule affecterEquipement(Long idVehicule, Long idEquipement) {
+
+        Vehicule vehicule = vehiculeRepository.findById(idVehicule)
+                .orElseThrow(() -> new RuntimeException("Vehicule not found"));
+
+        Equipement equipement = equipementRepository.findById(idEquipement)
+                .orElseThrow(() -> new RuntimeException("Equipement not found"));
+
+        if (!vehicule.getEquipements().contains(equipement)) {
+            vehicule.getEquipements().add(equipement);
+        }
+
+        return vehiculeRepository.save(vehicule);
+    }
+
+    public Vehicule desaffecterEquipement(Long idVehicule, Long idEquipement) {
+
+        Vehicule vehicule = vehiculeRepository.findById(idVehicule)
+                .orElseThrow(() -> new RuntimeException("Vehicule not found"));
+
+        Equipement equipement = equipementRepository.findById(idEquipement)
+                .orElseThrow(() -> new RuntimeException("Equipement not found"));
+
+        vehicule.getEquipements().remove(equipement);
+
+        return vehiculeRepository.save(vehicule);
+    }
+}
