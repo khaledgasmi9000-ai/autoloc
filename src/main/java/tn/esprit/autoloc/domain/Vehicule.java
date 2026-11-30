@@ -56,4 +56,7 @@ public class Vehicule {
         inverseJoinColumns = @JoinColumn(name = "id_equipement")
     )
     private List<Equipement> equipements;
+
+    @OneToMany(mappedBy = "vehicule")
+    private List<Reservation> reservations;
 }
