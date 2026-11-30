@@ -35,4 +35,9 @@ public class VehiculeController {
     public List<Vehicule> rechercherVehiculesParMarque(@RequestParam String marque) {
         return vehiculeService.rechercherVehiculesParMarque(marque);
     }
+
+    @GetMapping("/rechercher-par-marque-contenant")
+    public List<Vehicule> rechercherVehiculesParMarqueContenant(@RequestParam String marque) {
+        return vehiculeService.rechercherVehiculesParMarqueContenant(marque);
+    }
 }

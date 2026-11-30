@@ -52,4 +52,8 @@ public class VehiculeService {
     public List<Vehicule> rechercherVehiculesParMarque(String marque) {
         return vehiculeRepository.findByMarque(marque);
     }
+
+    public List<Vehicule> rechercherVehiculesParMarqueContenant(String marque) {
+        return vehiculeRepository.findByMarqueContaining(marque);
+    }
 }

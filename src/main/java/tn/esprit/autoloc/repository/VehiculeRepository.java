@@ -8,5 +8,5 @@ import java.util.List;
 public interface VehiculeRepository extends JpaRepository<Vehicule, Long> {
 
     List<Vehicule> findByMarque(String marque);
-
+    List<Vehicule> findByMarqueContaining(String marque);
 }
