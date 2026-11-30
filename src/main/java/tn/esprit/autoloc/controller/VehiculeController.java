@@ -54,4 +54,9 @@ public class VehiculeController {
             @RequestParam StatutVehicule statut) {
         return vehiculeService.rechercherVehiculesParMarqueEtStatut(marque, statut);
     }
+
+    @GetMapping("/disponibles-triees-par-tarif")
+    public List<Vehicule> rechercherVehiculesDisponiblesTrieesParTarif() {
+        return vehiculeService.rechercherVehiculesDisponiblesTrieesParTarif();
+    }
 }

@@ -65,4 +65,8 @@ public class VehiculeService {
     public List<Vehicule> rechercherVehiculesParMarqueEtStatut(String marque, StatutVehicule statut) {
         return vehiculeRepository.findByMarqueAndStatut(marque, statut);
     }
+
+    public List<Vehicule> rechercherVehiculesDisponiblesTrieesParTarif() {
+        return vehiculeRepository.findByStatutOrderByTarifJournalierAsc(StatutVehicule.DISPONIBLE);
+    }
 }
