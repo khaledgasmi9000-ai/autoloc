@@ -32,4 +32,8 @@ public class Reservation {
     @ManyToOne
     @JoinColumn(name = "id_vehicule", nullable = false)
     private Vehicule vehicule;
+
+    @ManyToOne
+    @JoinColumn(name = "id_client", nullable = false)
+    private Client client;
 }
