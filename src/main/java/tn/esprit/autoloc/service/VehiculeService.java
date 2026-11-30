@@ -6,6 +6,8 @@ import tn.esprit.autoloc.domain.Vehicule;
 import tn.esprit.autoloc.repository.EquipementRepository;
 import tn.esprit.autoloc.repository.VehiculeRepository;
 
+import java.util.List;
+
 @Service
 public class VehiculeService {
 
@@ -45,5 +47,9 @@ public class VehiculeService {
         vehicule.getEquipements().remove(equipement);
 
         return vehiculeRepository.save(vehicule);
+    }
+
+    public List<Vehicule> rechercherVehiculesParMarque(String marque) {
+        return vehiculeRepository.findByMarque(marque);
     }
 }

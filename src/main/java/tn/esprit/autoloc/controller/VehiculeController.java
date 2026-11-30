@@ -4,6 +4,9 @@ import org.springframework.web.bind.annotation.*;
 import tn.esprit.autoloc.domain.Vehicule;
 import tn.esprit.autoloc.service.VehiculeService;
 
+import java.util.List;
+
+
 @RestController
 @RequestMapping("/vehicules")
 public class VehiculeController {
@@ -26,5 +29,10 @@ public class VehiculeController {
             @PathVariable Long id,
             @PathVariable Long idEquipement) {
         return vehiculeService.desaffecterEquipement(id, idEquipement);
+    }
+
+    @GetMapping("/rechercher-par-marque")
+    public List<Vehicule> rechercherVehiculesParMarque(@RequestParam String marque) {
+        return vehiculeService.rechercherVehiculesParMarque(marque);
     }
 }
