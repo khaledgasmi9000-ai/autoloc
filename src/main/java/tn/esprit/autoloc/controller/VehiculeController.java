@@ -7,7 +7,7 @@ import tn.esprit.autoloc.domain.Vehicule;
 import tn.esprit.autoloc.service.VehiculeService;
 
 import java.util.List;
-
+import java.util.Optional;
 
 @RestController
 @RequestMapping("/vehicules")
@@ -18,6 +18,36 @@ public class VehiculeController {
     public VehiculeController(VehiculeService vehiculeService) {
         this.vehiculeService = vehiculeService;
     }
+
+    // CRUD
+
+    @PostMapping
+    public Vehicule save(@RequestBody Vehicule vehicule) {
+        return vehiculeService.save(vehicule);
+    }
+
+    @GetMapping
+    public List<Vehicule> findAll() {
+        return vehiculeService.findAll();
+    }
+
+    @GetMapping("/{id}")
+    public Optional<Vehicule> findById(@PathVariable Long id) {
+        return vehiculeService.findById(id);
+    }
+
+    @PutMapping("/{id}")
+    public Vehicule update(@PathVariable Long id, @RequestBody Vehicule vehicule) {
+        vehicule.setIdVehicule(id);
+        return vehiculeService.save(vehicule);
+    }
+
+    @DeleteMapping("/{id}")
+    public void delete(@PathVariable Long id) {
+        vehiculeService.deleteById(id);
+    }
+
+    // Custom equipment operations
 
     @PutMapping("/{id}/affecter-equipement/{idEquipement}")
     public Vehicule affecterEquipement(
@@ -32,6 +62,8 @@ public class VehiculeController {
             @PathVariable Long idEquipement) {
         return vehiculeService.desaffecterEquipement(id, idEquipement);
     }
+
+    // Custom keyword operations
 
     @GetMapping("/rechercher-par-marque")
     public List<Vehicule> rechercherVehiculesParMarque(@RequestParam String marque) {
